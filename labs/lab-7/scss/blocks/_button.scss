@@ -1,0 +1,29 @@
+@use "sass:color";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// Блок button
+.button {
+  @include flex-center;
+  gap: 10px;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  font: 700 1.05rem $font-text;
+  color: #fff;
+  background: linear-gradient(135deg, $color-red, color.adjust($color-red, $lightness: -12%));
+  box-shadow: 0 12px 24px -8px rgba($color-red, .7);
+  cursor: pointer;
+  transition: transform $transition, box-shadow $transition;
+
+  &:hover { transform: translateY(-3px); }
+  &:focus-visible { outline: 3px solid $color-gold; outline-offset: 3px; }
+
+  &__icon { font-size: 1.3rem; }
+
+  &--active { background: linear-gradient(135deg, $color-green, $color-green-dark); }
+}
+
+@media (max-width: $breakpoint-md) {
+  .button { margin-inline: auto; }
+}

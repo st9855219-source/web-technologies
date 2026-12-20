@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна №7 — Новорічна листівка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Стилі скомпільовані з SCSS (папка scss/) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+  <a class="page__back" href="../../index.html#labs">← До лабораторних</a>
+
+  <div class="snow" aria-hidden="true">
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+      <span class="snow__flake">❄</span>
+  </div>
+
+  <div class="garland" aria-hidden="true">
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+      <span class="garland__bulb"></span>
+  </div>
+
+  <main class="page__main">
+    <section class="card" id="card">
+      <p class="card__year">2027</p>
+      <h1 class="card__title">З Новим роком і Різдвом!</h1>
+      <p class="card__text">Нехай новий рік принесе тепло, затишок і нові перемоги. Відкрийте листівку, щоб прочитати побажання.</p>
+
+      <div class="card__wish" id="wish">
+        <p class="card__wish-text">Бажаю міцного здоровʼя, миру, натхнення та сміливих ідей. Нехай кожен день 2027 року буде світлим, а всі мрії збуваються!</p>
+      </div>
+
+      <button class="button" id="open" type="button" aria-expanded="false" aria-controls="wish">
+        <span class="button__icon">🎁</span>
+        <span class="button__label">Відкрити побажання</span>
+      </button>
+
+      <p class="card__signature">Артемій Палюх</p>
+    </section>
+
+    <div class="tree" aria-hidden="true">
+      <div class="tree__star">★</div>
+      <div class="tree__layer tree__layer--top"></div>
+      <div class="tree__layer tree__layer--middle"></div>
+      <div class="tree__layer tree__layer--bottom"></div>
+      <span class="tree__ball tree__ball--red"></span>
+      <span class="tree__ball tree__ball--gold"></span>
+      <span class="tree__ball tree__ball--blue"></span>
+      <span class="tree__ball tree__ball--gold"></span>
+      <span class="tree__ball tree__ball--red"></span>
+      <span class="tree__ball tree__ball--blue"></span>
+      <div class="tree__trunk"></div>
+      <div class="tree__gifts">
+        <div class="gift"><span class="gift__lid"></span></div>
+        <div class="gift gift--small"><span class="gift__lid"></span></div>
+        <div class="gift gift--green"><span class="gift__lid"></span></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Відкриття побажання: перемикаємо BEM-модифікатори card--open та button--active
+    const card = document.getElementById("card");
+    const button = document.getElementById("open");
+    button.addEventListener("click", () => {
+      const open = card.classList.toggle("card--open");
+      button.classList.toggle("button--active", open);
+      button.setAttribute("aria-expanded", open);
+      button.querySelector(".button__label").textContent = open ? "Закрити побажання" : "Відкрити побажання";
+    });
+  </script>
+</body>
+</html>

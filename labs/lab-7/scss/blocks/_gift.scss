@@ -1,0 +1,39 @@
+@use "../variables" as *;
+
+// Блок gift — подарунки під ялинкою
+.gift {
+  position: relative;
+  width: var(--size, 60px);
+  height: var(--size, 60px);
+  border-radius: 6px;
+  background: $color-red;
+
+  // вертикальна стрічка
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    transform: translateX(-50%);
+    background: $color-gold;
+  }
+
+  &__lid {
+    position: absolute;
+    left: -5px;
+    right: -5px;
+    top: -10px;
+    height: 16px;
+    border-radius: 4px;
+    background: inherit;
+    filter: brightness(1.15);
+    transition: transform .3s ease;
+  }
+
+  &:hover &__lid { transform: translateY(-8px) rotate(-6deg); }
+
+  &--small { --size: 44px; background: $color-blue; }
+  &--green { background: $color-green; }
+}

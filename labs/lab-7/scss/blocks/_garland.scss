@@ -1,0 +1,40 @@
+@use "sass:list";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// Блок garland — гірлянда вгорі сторінки
+.garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-around;
+  height: 40px;
+  border-top: 2px solid #2b3a2b;
+  pointer-events: none;
+
+  &__bulb {
+    width: 12px;
+    height: 20px;
+    margin-top: 8px;
+    border-radius: 50%;
+    animation: bulb-blink 1.6s ease-in-out infinite alternate;
+
+    &:nth-child(even) { margin-top: 18px; animation-delay: .8s; }
+
+    @each $color in $garland-colors {
+      $i: list.index($garland-colors, $color);
+      &:nth-child(4n + #{$i}) {
+        background: $color;
+        @include glow($color);
+      }
+    }
+  }
+}
+
+@keyframes bulb-blink {
+  from { opacity: 1; }
+  to { opacity: .25; }
+}

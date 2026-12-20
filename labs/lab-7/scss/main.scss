@@ -1,0 +1,15 @@
+// Лабораторна №7 — новорічна листівка.
+// Методологія BEM: кожен блок у власному файлі в папці blocks/.
+// Препроцесор: Sass (SCSS). Компіляція: npx sass scss/main.scss css/style.css --no-source-map
+
+@use "blocks/page";
+@use "blocks/snow";
+@use "blocks/garland";
+@use "blocks/card";
+@use "blocks/button";
+@use "blocks/tree";
+@use "blocks/gift";
+
+*,
+*::before,
+*::after { box-sizing: border-box; }

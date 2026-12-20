@@ -1,0 +1,16 @@
+@use "variables" as *;
+
+@mixin flex-center($direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin glow($color, $size: 12px) {
+  box-shadow: 0 0 $size $color, 0 0 calc($size * 2) rgba($color, .5);
+}
+
+@mixin mobile {
+  @media (max-width: $breakpoint-md) { @content; }
+}
