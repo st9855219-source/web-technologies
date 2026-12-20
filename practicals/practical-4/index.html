@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практична №4 — Клавіатура на CSS Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../../index.html#practicals">← До списку практичних</a>
+  <h1>Практична робота №4 — повнорозмірна клавіатура</h1>
+  <p class="hint">Натискайте клавіші мишкою або на своїй клавіатурі. Остання натиснута: <output id="last">—</output></p>
+
+  <div class="keyboard">
+    <div class="cable" aria-hidden="true"></div>
+    <div class="keys">
+      <button class="key mod" data-code="Escape" aria-label="Esc"><span class="top">Esc</span></button>
+      <span class="gap w4"></span>
+      <button class="key fn" data-code="F1" aria-label="F1"><span class="top">F1</span></button>
+      <button class="key fn" data-code="F2" aria-label="F2"><span class="top">F2</span></button>
+      <button class="key fn" data-code="F3" aria-label="F3"><span class="top">F3</span></button>
+      <button class="key fn" data-code="F4" aria-label="F4"><span class="top">F4</span></button>
+      <span class="gap w2"></span>
+      <button class="key fn" data-code="F5" aria-label="F5"><span class="top">F5</span></button>
+      <button class="key fn" data-code="F6" aria-label="F6"><span class="top">F6</span></button>
+      <button class="key fn" data-code="F7" aria-label="F7"><span class="top">F7</span></button>
+      <button class="key fn" data-code="F8" aria-label="F8"><span class="top">F8</span></button>
+      <span class="gap w2"></span>
+      <button class="key fn" data-code="F9" aria-label="F9"><span class="top">F9</span></button>
+      <button class="key fn" data-code="F10" aria-label="F10"><span class="top">F10</span></button>
+      <button class="key fn" data-code="F11" aria-label="F11"><span class="top">F11</span></button>
+      <button class="key fn" data-code="F12" aria-label="F12"><span class="top">F12</span></button>
+      <span class="gap w2"></span>
+      <button class="key mod small" data-code="PrintScreen" aria-label="PrtSc"><span class="top">PrtSc</span></button>
+      <button class="key mod small" data-code="ScrollLock" aria-label="ScrLk"><span class="top">ScrLk</span></button>
+      <button class="key mod small" data-code="Pause" aria-label="Pause"><span class="top">Pause</span></button>
+      <span class="gap w2"></span>
+      <div class="leds"><span><i class="led" id="led-num"></i>Num</span><span><i class="led" id="led-caps"></i>Caps</span><span><i class="led" id="led-scroll"></i>Scroll</span></div>
+      <span class="row-gap"></span>
+      <button class="key" data-code="Backquote" aria-label="~"><span class="top">~</span><span class="bottom">`</span></button>
+      <button class="key" data-code="Digit1" aria-label="!"><span class="top">!</span><span class="bottom">1</span></button>
+      <button class="key" data-code="Digit2" aria-label="@"><span class="top">@</span><span class="bottom">2</span></button>
+      <button class="key" data-code="Digit3" aria-label="#"><span class="top">#</span><span class="bottom">3</span></button>
+      <button class="key" data-code="Digit4" aria-label="$"><span class="top">$</span><span class="bottom">4</span></button>
+      <button class="key" data-code="Digit5" aria-label="%"><span class="top">%</span><span class="bottom">5</span></button>
+      <button class="key" data-code="Digit6" aria-label="^"><span class="top">^</span><span class="bottom">6</span></button>
+      <button class="key" data-code="Digit7" aria-label="&"><span class="top">&amp;</span><span class="bottom">7</span></button>
+      <button class="key" data-code="Digit8" aria-label="*"><span class="top">*</span><span class="bottom">8</span></button>
+      <button class="key" data-code="Digit9" aria-label="("><span class="top">(</span><span class="bottom">9</span></button>
+      <button class="key" data-code="Digit0" aria-label=")"><span class="top">)</span><span class="bottom">0</span></button>
+      <button class="key" data-code="Minus" aria-label="_"><span class="top">_</span><span class="bottom">-</span></button>
+      <button class="key" data-code="Equal" aria-label="+"><span class="top">+</span><span class="bottom">=</span></button>
+      <button class="key w8 mod" data-code="Backspace" aria-label="⟵ Backspace"><span class="top">⟵ Backspace</span></button>
+      <span class="gap w2"></span>
+      <button class="key mod small" data-code="Insert" aria-label="Ins"><span class="top">Ins</span></button>
+      <button class="key mod small" data-code="Home" aria-label="Home"><span class="top">Home</span></button>
+      <button class="key mod small" data-code="PageUp" aria-label="PgUp"><span class="top">PgUp</span></button>
+      <span class="gap w2"></span>
+      <button class="key mod small" data-code="NumLock" aria-label="Num"><span class="top">Num</span><span class="bottom">Lock</span></button>
+      <button class="key" data-code="NumpadDivide" aria-label="/"><span class="top">/</span></button>
+      <button class="key" data-code="NumpadMultiply" aria-label="*"><span class="top">*</span></button>
+      <button class="key" data-code="NumpadSubtract" aria-label="−"><span class="top">−</span></button>
+      <button class="key w6 mod" data-code="Tab" aria-label="Tab ⇥"><span class="top">Tab ⇥</span></button>
+      <button class="key" data-code="KeyQ" aria-label="Q"><span class="top">Q</span><span class="bottom">й</span></button>
+      <button class="key" data-code="KeyW" aria-label="W"><span class="top">W</span><span class="bottom">ц</span></button>
+      <button class="key" data-code="KeyE" aria-label="E"><span class="top">E</span><span class="bottom">у</span></button>
+      <button class="key" data-code="KeyR" aria-label="R"><span class="top">R</span><span class="bottom">к</span></button>
+      <button class="key" data-code="KeyT" aria-label="T"><span class="top">T</span><span class="bottom">е</span></button>
+      <button class="key" data-code="KeyY" aria-label="Y"><span class="top">Y</span><span class="bottom">н</span></button>
+      <button class="key" data-code="KeyU" aria-label="U"><span class="top">U</span><span class="bottom">г</span></button>
+      <button class="key" data-code="KeyI" aria-label="I"><span class="top">I</span><span class="bottom">ш</span></button>
+      <button class="key" data-code="KeyO" aria-label="O"><span class="top">O</span><span class="bottom">щ</span></button>
+      <button class="key" data-code="KeyP" aria-label="P"><span class="top">P</span><span class="bottom">з</span></button>
+      <button class="key" data-code="BracketLeft" aria-label="{"><span class="top">{</span><span class="bottom">[ х</span></button>
+      <button class="key" data-code="BracketRight" aria-label="}"><span class="top">}</span><span class="bottom">] ї</span></button>
+      <button class="key w6" data-code="Backslash" aria-label="|"><span class="top">|</span><span class="bottom">\ ґ</span></button>
+      <span class="gap w2"></span>
+      <button class="key mod small" data-code="Delete" aria-label="Del"><span class="top">Del</span></button>
+      <button class="key mod small" data-code="End" aria-label="End"><span class="top">End</span></button>
+      <button class="key mod small" data-code="PageDown" aria-label="PgDn"><span class="top">PgDn</span></button>
+      <span class="gap w2"></span>
+      <button class="key" data-code="Numpad7" aria-label="7"><span class="top">7</span><span class="bottom">Home</span></button>
+      <button class="key" data-code="Numpad8" aria-label="8"><span class="top">8</span><span class="bottom">↑</span></button>
+      <button class="key" data-code="Numpad9" aria-label="9"><span class="top">9</span><span class="bottom">PgUp</span></button>
+      <button class="key tall" data-code="NumpadAdd" aria-label="+"><span class="top">+</span></button>
+      <button class="key w7 mod" data-code="CapsLock" aria-label="Caps Lock"><span class="top">Caps Lock</span></button>
+      <button class="key" data-code="KeyA" aria-label="A"><span class="top">A</span><span class="bottom">ф</span></button>
+      <button class="key" data-code="KeyS" aria-label="S"><span class="top">S</span><span class="bottom">і</span></button>
+      <button class="key" data-code="KeyD" aria-label="D"><span class="top">D</span><span class="bottom">в</span></button>
+      <button class="key" data-code="KeyF" aria-label="F"><span class="top">F</span><span class="bottom">а</span></button>
+      <button class="key" data-code="KeyG" aria-label="G"><span class="top">G</span><span class="bottom">п</span></button>
+      <button class="key" data-code="KeyH" aria-label="H"><span class="top">H</span><span class="bottom">р</span></button>
+      <button class="key" data-code="KeyJ" aria-label="J"><span class="top">J</span><span class="bottom">о</span></button>
+      <button class="key" data-code="KeyK" aria-label="K"><span class="top">K</span><span class="bottom">л</span></button>
+      <button class="key" data-code="KeyL" aria-label="L"><span class="top">L</span><span class="bottom">д</span></button>
+      <button class="key" data-code="Semicolon" aria-label=":"><span class="top">:</span><span class="bottom">; ж</span></button>
+      <button class="key" data-code="Quote" aria-label="""><span class="top">"</span><span class="bottom">' є</span></button>
+      <button class="key w9 mod accent" data-code="Enter" aria-label="Enter ↵"><span class="top">Enter ↵</span></button>
+      <span class="gap w2"></span>
+      <span class="gap w12"></span>
+      <span class="gap w2"></span>
+      <button class="key" data-code="Numpad4" aria-label="4"><span class="top">4</span><span class="bottom">←</span></button>
+      <button class="key" data-code="Numpad5" aria-label="5"><span class="top">5</span></button>
+      <button class="key" data-code="Numpad6" aria-label="6"><span class="top">6</span><span class="bottom">→</span></button>
+      <button class="key w9 mod" data-code="ShiftLeft" aria-label="⇧ Shift"><span class="top">⇧ Shift</span></button>
+      <button class="key" data-code="KeyZ" aria-label="Z"><span class="top">Z</span><span class="bottom">я</span></button>
+      <button class="key" data-code="KeyX" aria-label="X"><span class="top">X</span><span class="bottom">ч</span></button>
+      <button class="key" data-code="KeyC" aria-label="C"><span class="top">C</span><span class="bottom">с</span></button>
+      <button class="key" data-code="KeyV" aria-label="V"><span class="top">V</span><span class="bottom">м</span></button>
+      <button class="key" data-code="KeyB" aria-label="B"><span class="top">B</span><span class="bottom">и</span></button>
+      <button class="key" data-code="KeyN" aria-label="N"><span class="top">N</span><span class="bottom">т</span></button>
+      <button class="key" data-code="KeyM" aria-label="M"><span class="top">M</span><span class="bottom">ь</span></button>
+      <button class="key" data-code="Comma" aria-label="<"><span class="top">&lt;</span><span class="bottom">, б</span></button>
+      <button class="key" data-code="Period" aria-label=">"><span class="top">&gt;</span><span class="bottom">. ю</span></button>
+      <button class="key" data-code="Slash" aria-label="?"><span class="top">?</span><span class="bottom">/ .</span></button>
+      <button class="key w11 mod" data-code="ShiftRight" aria-label="⇧ Shift"><span class="top">⇧ Shift</span></button>
+      <span class="gap w2"></span>
+      <span class="gap w4"></span>
+      <button class="key mod" data-code="ArrowUp" aria-label="↑"><span class="top">↑</span></button>
+      <span class="gap w4"></span>
+      <span class="gap w2"></span>
+      <button class="key" data-code="Numpad1" aria-label="1"><span class="top">1</span><span class="bottom">End</span></button>
+      <button class="key" data-code="Numpad2" aria-label="2"><span class="top">2</span><span class="bottom">↓</span></button>
+      <button class="key" data-code="Numpad3" aria-label="3"><span class="top">3</span><span class="bottom">PgDn</span></button>
+      <button class="key tall mod accent" data-code="NumpadEnter" aria-label="Enter"><span class="top">Enter</span></button>
+      <button class="key w5 mod" data-code="ControlLeft" aria-label="Ctrl"><span class="top">Ctrl</span></button>
+      <button class="key w5 mod" data-code="MetaLeft" aria-label="Win"><span class="top">Win</span></button>
+      <button class="key w5 mod" data-code="AltLeft" aria-label="Alt"><span class="top">Alt</span></button>
+      <button class="key w25 space" data-code="Space" aria-label="Пробіл"><span class="top"></span></button>
+      <button class="key w5 mod" data-code="AltRight" aria-label="Alt Gr"><span class="top">Alt Gr</span></button>
+      <button class="key w5 mod" data-code="MetaRight" aria-label="Win"><span class="top">Win</span></button>
+      <button class="key w5 mod" data-code="ContextMenu" aria-label="☰"><span class="top">☰</span></button>
+      <button class="key w5 mod" data-code="ControlRight" aria-label="Ctrl"><span class="top">Ctrl</span></button>
+      <span class="gap w2"></span>
+      <button class="key mod" data-code="ArrowLeft" aria-label="←"><span class="top">←</span></button>
+      <button class="key mod" data-code="ArrowDown" aria-label="↓"><span class="top">↓</span></button>
+      <button class="key mod" data-code="ArrowRight" aria-label="→"><span class="top">→</span></button>
+      <span class="gap w2"></span>
+      <button class="key w8" data-code="Numpad0" aria-label="0"><span class="top">0</span><span class="bottom">Ins</span></button>
+      <button class="key" data-code="NumpadDecimal" aria-label="."><span class="top">.</span><span class="bottom">Del</span></button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

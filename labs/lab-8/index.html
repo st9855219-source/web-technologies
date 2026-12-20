@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна №8 — Адаптивне портфоліо</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <!-- Навігація -->
+  <header class="nav">
+    <div class="container">
+      <a class="logo" href="#home">Артемій<span>.</span></a>
+      <!-- Бургер-меню для мобільних (checkbox-hack, без JavaScript) -->
+      <input type="checkbox" id="menu-toggle" class="burger-toggle" aria-label="Відкрити меню">
+      <label for="menu-toggle" class="burger" aria-hidden="true"><span></span><span></span><span></span></label>
+      <nav class="nav-menu" aria-label="Головне меню">
+        <ul class="nav-links">
+          <li><a href="#home">Головна</a></li>
+          <li><a href="#services">Послуги</a></li>
+          <li><a href="#projects">Проєкти</a></li>
+          <li><a href="#about">Про мене</a></li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Звʼязатися</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-text">
+          <span class="eyebrow">Привіт, я Артемій Палюх 👋</span>
+          <h1>Створюю <em>сучасні</em> вебсайти та інтерфейси</h1>
+          <p>Студент ДУІКТ, який вивчає веб-розробку. Перетворюю ідеї на зручні, швидкі та
+            адаптивні сторінки.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Мої роботи →</a>
+            <a class="btn btn-outline" href="#contact">Завантажити CV</a>
+          </div>
+          <ul class="stats">
+            <li><strong>8</strong><span>робіт з курсу</span></li>
+            <li><strong>3</strong><span>технології</span></li>
+            <li><strong>1</strong><span>сайт на GitHub</span></li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo">
+            <img src="../../img/avatar.svg" alt="Фото автора">
+          </div>
+          <div class="badge badge-1"><i>💻</i>Frontend</div>
+          <div class="badge badge-2"><i>🎨</i>UI/UX</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Послуги -->
+    <section class="section services" id="services">
+      <div class="container">
+        <span class="eyebrow">Що я роблю</span>
+        <h2 class="section-title">Послуги, які я пропоную</h2>
+        <div class="service-grid">
+          <article class="service">
+            <div class="service-icon">🖥️</div>
+            <h3>Веб-розробка</h3>
+            <p>Семантична верстка на HTML5 та CSS3, сайти, що коректно працюють у всіх сучасних браузерах.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon">📱</div>
+            <h3>Адаптивний дизайн</h3>
+            <p>Сторінки, які однаково добре виглядають на телефоні, планшеті й великому моніторі.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon">⚙️</div>
+            <h3>Інтерактивність</h3>
+            <p>JavaScript-функціонал: форми, анімації, робота з API та даними.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Проєкти -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="projects-head">
+          <div>
+            <span class="eyebrow">Портфоліо</span>
+            <h2 class="section-title">Вибрані проєкти</h2>
+          </div>
+          <a class="btn btn-outline" href="../../index.html">Усі роботи</a>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <a class="project-thumb" href="../../practicals/practical-3/index.html" style="background:#ffd8c9">
+              <div class="mock"><i></i><i></i><i></i></div>
+            </a>
+            <div class="project-meta">
+              <h3>Відеохостинг на FlexBox</h3>
+              <ul class="tags"><li>HTML</li><li>Flexbox</li></ul>
+            </div>
+          </article>
+          <article class="project">
+            <a class="project-thumb" href="../../practicals/practical-4/index.html" style="background:#d6e4ff">
+              <div class="mock"><i></i><i></i><i></i></div>
+            </a>
+            <div class="project-meta">
+              <h3>Клавіатура на CSS Grid</h3>
+              <ul class="tags"><li>Grid</li><li>JS</li></ul>
+            </div>
+          </article>
+          <article class="project">
+            <a class="project-thumb" href="../lab-4/index.html" style="background:#d8f5e3">
+              <div class="mock"><i></i><i></i><i></i></div>
+            </a>
+            <div class="project-meta">
+              <h3>Тижневий планер</h3>
+              <ul class="tags"><li>Grid</li><li>Forms</li></ul>
+            </div>
+          </article>
+          <article class="project">
+            <a class="project-thumb" href="../lab-6/index.html" style="background:#fff1c2">
+              <div class="mock"><i></i><i></i><i></i></div>
+            </a>
+            <div class="project-meta">
+              <h3>CSS-анімація зі спрайтами</h3>
+              <ul class="tags"><li>Animation</li><li>Sprites</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Про мене -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="about-text">
+          <span class="eyebrow">Про мене</span>
+          <h2 class="section-title">Навчаюся, створюю і постійно розвиваюся</h2>
+          <p>Я студент ДУІКТ (група ТЦР-22). Вивчаю WEB-технології та WEB-дизайн і створюю сторінки на HTML, CSS і JavaScript.</p>
+          <p>Зараз поглиблюю знання з HTML, CSS і JavaScript та шукаю можливості для практики в реальних проєктах.</p>
+        </div>
+        <div class="skills">
+          <div><div class="skill-head"><span>HTML / CSS</span><span>85%</span></div><div class="bar"><span style="width:85%"></span></div></div>
+          <div><div class="skill-head"><span>JavaScript</span><span>60%</span></div><div class="bar"><span style="width:60%"></span></div></div>
+          <div><div class="skill-head"><span>Git / GitHub</span><span>65%</span></div><div class="bar"><span style="width:65%"></span></div></div>
+          <div><div class="skill-head"><span>Адаптивна верстка</span><span>70%</span></div><div class="bar"><span style="width:70%"></span></div></div>
+          <div><div class="skill-head"><span>Figma</span><span>55%</span></div><div class="bar"><span style="width:55%"></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакт -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Маєте ідею проєкту? Давайте створимо його разом!</h2>
+          <a class="btn" href="mailto:st9855219@stud.duikt.edu.ua">st9855219@stud.duikt.edu.ua</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Артемій Палюх. Усі права захищено.</p>
+      <div class="socials">
+        <a href="https://github.com/st9855219-source" aria-label="GitHub">GH</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Telegram">TG</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Посилання на шаблон Figma, зафіксоване через position: fixed. ВСТАВТЕ СВОЄ ПОСИЛАННЯ -->
+  <a class="template-link" href="https://www.figma.com/community/file/REPLACE-WITH-TEMPLATE-LINK" target="_blank" rel="noopener">
+    Шаблон у Figma ↗
+  </a>
+  <script>
+    // Закриваємо мобільне меню після вибору пункту
+    document.querySelectorAll(".nav-menu a").forEach((a) =>
+      a.addEventListener("click", () => (document.getElementById("menu-toggle").checked = false))
+    );
+  </script>
+</body>
+</html>

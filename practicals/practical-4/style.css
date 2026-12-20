@@ -1,0 +1,166 @@
+/* Практична №4 — повнорозмірна клавіатура.
+   Розмітка: CSS Grid на 92 колонки (1 стандартна клавіша = 4 колонки).
+   Шрифти: Rubik (написи) + JetBrains Mono (символи). */
+
+:root {
+  --u: min(14px, 1vw);          /* 1/4 ширини стандартної клавіші */
+  --case: #c9ccd1;
+  --case-dark: #9ea3aa;
+  --key: #fbfbfc;
+  --key-side: #d4d7dc;
+  --text: #2b2f36;
+  --accent: #4263eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 12px 48px;
+  font-family: "Rubik", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 50% 0%, #f1f3f5, #ced4da);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.back { align-self: flex-start; color: var(--accent); }
+h1 { font-weight: 700; font-size: clamp(1.2rem, 2.5vw, 2rem); margin: 16px 0 4px; text-align: center; }
+.hint { margin: 0 0 40px; color: #495057; text-align: center; }
+.hint output { font-family: "JetBrains Mono", monospace; font-weight: 500; color: var(--accent); }
+
+/* ---------- Корпус ---------- */
+.keyboard {
+  position: relative;
+  padding: calc(var(--u) * 2.2) calc(var(--u) * 2);
+  border-radius: calc(var(--u) * 2.5);
+  background: linear-gradient(180deg, #dfe2e6, var(--case) 40%, var(--case-dark));
+  box-shadow:
+    0 2px 0 #fff inset,
+    0 -4px 0 rgba(0, 0, 0, .15) inset,
+    0 30px 50px -20px rgba(0, 0, 0, .45);
+}
+.cable {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: calc(var(--u) * 2);
+  height: 40px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #868e96, #adb5bd, #868e96);
+  border-radius: 6px 6px 0 0;
+}
+
+/* ---------- Сітка клавіш ---------- */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(92, var(--u));
+  grid-template-rows: calc(var(--u) * 4) calc(var(--u) * 1.2) repeat(5, calc(var(--u) * 4));
+}
+
+/* Ширина в «чвертях» клавіші */
+.w2  { grid-column: span 2; }
+.w4,
+.key { grid-column: span 4; }
+.w5  { grid-column: span 5; }
+.w6  { grid-column: span 6; }
+.w7  { grid-column: span 7; }
+.w8  { grid-column: span 8; }
+.w9  { grid-column: span 9; }
+.w11 { grid-column: span 11; }
+.w12 { grid-column: span 12; }
+.w25 { grid-column: span 25; }
+.key.tall { grid-row: span 2; }
+.row-gap { grid-column: 1 / -1; }
+
+/* ---------- Клавіша ---------- */
+.key {
+  margin: calc(var(--u) * .18);
+  padding: calc(var(--u) * .35) calc(var(--u) * .5) calc(var(--u) * .6);
+  border: 0;
+  border-radius: calc(var(--u) * .55);
+  background: linear-gradient(180deg, #fff, var(--key));
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  font-size: calc(var(--u) * 1.15);
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  user-select: none;
+  /* «обʼємна» клавіша: світла фаска зверху, бокова грань і тінь під клавішею */
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 calc(var(--u) * -.35) 0 var(--key-side) inset,
+    0 calc(var(--u) * .25) 0 #8d939b,
+    0 calc(var(--u) * .45) calc(var(--u) * .6) rgba(0, 0, 0, .35);
+  transition: transform .06s, box-shadow .06s, background-color .15s;
+}
+.key .top { font-weight: 500; }
+.key .bottom { font-size: .8em; color: #6c727b; }
+
+.key.mod,
+.key.fn { font-family: "Rubik", sans-serif; font-size: calc(var(--u) * 1.05); }
+.key.small { font-size: calc(var(--u) * .85); }
+.key.fn { justify-content: center; align-items: center; }
+.key.accent { color: var(--accent); }
+.key.space { background: linear-gradient(180deg, #fff, #eef0f3); }
+
+/* ---------- Стани ---------- */
+/* наведення */
+.key:hover {
+  background: linear-gradient(180deg, #fff, #eef2ff);
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 calc(var(--u) * -.35) 0 #c5cff8 inset,
+    0 calc(var(--u) * .25) 0 #8d939b,
+    0 calc(var(--u) * .6) calc(var(--u) * .9) rgba(66, 99, 235, .35);
+}
+/* фокус з клавіатури (Tab) */
+.key:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* натискання мишкою або фізичною клавішею */
+.key:active,
+.key.pressed {
+  transform: translateY(calc(var(--u) * .22));
+  background: linear-gradient(180deg, #eceff2, #e3e6ea);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, .25) inset,
+    0 calc(var(--u) * .05) 0 #8d939b,
+    0 calc(var(--u) * .1) calc(var(--u) * .2) rgba(0, 0, 0, .3);
+}
+/* увімкнений перемикач (Caps / Num / Scroll Lock) */
+.key.locked { color: var(--accent); }
+.key.locked::after {
+  content: "";
+  width: calc(var(--u) * .5);
+  height: calc(var(--u) * .5);
+  border-radius: 50%;
+  background: #51cf66;
+  box-shadow: 0 0 6px #51cf66;
+  position: absolute;
+}
+.key { position: relative; }
+.key.locked::after { right: calc(var(--u) * .5); top: calc(var(--u) * .5); }
+
+/* ---------- Індикатори ---------- */
+.leds {
+  grid-column: span 16;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-size: calc(var(--u) * .9);
+  color: #495057;
+}
+.leds span { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * .3); }
+.led {
+  width: calc(var(--u) * .8);
+  height: calc(var(--u) * .8);
+  border-radius: 50%;
+  background: #868e96;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .4) inset;
+  transition: background .2s, box-shadow .2s;
+}
+.led.on { background: #fcc419; box-shadow: 0 0 8px #fcc419, 0 0 2px #fff inset; }

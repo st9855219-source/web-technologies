@@ -1,0 +1,126 @@
+/* Лабораторна №8 — адаптивність сторінки з лабораторної №5.
+   Базові стилі — style.css (копія з лаб. 5), тут лише медіазапити (desktop-first).
+   Брейкпоінти: 1200px (малий ноутбук), 992px (планшет), 768px (великий телефон), 480px (телефон). */
+
+/* Кнопка-бургер (зʼявляється на мобільних, працює без JS через checkbox) */
+.burger-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.burger {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.burger span {
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--dark);
+  transition: transform .25s, opacity .25s;
+}
+
+/* ---------- ≤ 1200px ---------- */
+@media (max-width: 1200px) {
+  .hero-text h1 { font-size: 3.4rem; }
+  .hero-photo { width: 360px; }
+  .contact-box { padding: 64px; }
+}
+
+/* ---------- ≤ 992px: планшет ---------- */
+@media (max-width: 992px) {
+  .section { padding: 80px 0; }
+  .section-title { font-size: 2.2rem; }
+
+  .hero .container { flex-direction: column-reverse; text-align: center; gap: 48px; padding: 48px 0 72px; }
+  .hero-text p { margin-inline: auto; }
+  .hero-actions, .stats { justify-content: center; }
+  .hero-photo { width: 320px; }
+
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .service:last-child { grid-column: 1 / -1; }
+
+  .about .container { flex-direction: column; gap: 24px; }
+  .skills { width: 100%; padding-top: 0; }
+
+  .contact-box { flex-direction: column; text-align: center; }
+  .contact-box h2 { font-size: 2.3rem; }
+}
+
+/* ---------- ≤ 768px: мобільне меню ---------- */
+@media (max-width: 768px) {
+  .container { width: min(100% - 40px, 1180px); }
+  .nav .container { height: 68px; }
+  .burger { display: flex; }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 24px 20px 32px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 20px 30px -20px rgba(0, 0, 0, .25);
+    /* меню сховане, поки не натиснуто бургер */
+    transform: translateY(-12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform .25s, opacity .25s, visibility .25s;
+  }
+  .nav-links { flex-direction: column; gap: 4px; }
+  .nav-links a { display: block; padding: 12px 8px; font-size: 1.1rem; border-radius: 10px; }
+  .nav-links a:hover { background: var(--accent-soft); }
+  .nav-links a::after { display: none; }
+  .nav-menu .btn { justify-content: center; }
+
+  .burger-toggle:checked ~ .nav-menu { transform: none; opacity: 1; visibility: visible; }
+  .burger-toggle:checked + .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger-toggle:checked + .burger span:nth-child(2) { opacity: 0; }
+  .burger-toggle:checked + .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .burger-toggle:focus-visible + .burger { outline: 2px solid var(--accent); }
+
+  .hero-text h1 { font-size: 2.6rem; }
+  .hero-text p { font-size: 1.05rem; }
+  .stats { gap: 28px; }
+  .stats strong { font-size: 1.8rem; }
+
+  .service-grid,
+  .project-grid { grid-template-columns: 1fr; }
+  .service:last-child { grid-column: auto; }
+  .service { padding: 32px 24px; }
+
+  .projects-head { flex-direction: column; align-items: flex-start; }
+  .project-meta { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+  .contact-box { padding: 48px 24px; border-radius: 24px; }
+  .contact-box h2 { font-size: 1.9rem; }
+
+  .footer .container { flex-direction: column; text-align: center; }
+  .template-link { left: 12px; bottom: 12px; font-size: .8rem; padding: 8px 12px; }
+}
+
+/* ---------- ≤ 480px: телефон ---------- */
+@media (max-width: 480px) {
+  .section { padding: 60px 0; }
+  .section-title { font-size: 1.8rem; margin-bottom: 32px; }
+  .eyebrow { font-size: .75rem; }
+
+  .hero-text h1 { font-size: 2.1rem; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { justify-content: center; }
+  .hero-photo { width: 240px; }
+  .badge { padding: 10px 14px; font-size: .9rem; }
+  .badge-1 { left: 0; top: 30px; }
+  .badge-2 { right: 0; bottom: 40px; }
+  .stats { gap: 20px; }
+  .stats span { font-size: .8rem; }
+
+  .contact-box .btn { width: 100%; justify-content: center; font-size: .9rem; padding: 14px 16px; overflow-wrap: anywhere; }
+}

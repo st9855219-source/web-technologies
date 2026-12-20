@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна №6 — CSS-анімація зі спрайтом покемона</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../index.html#labs">← До лабораторних</a>
+    <h1>Лабораторна №6 · «Подорож крізь день»</h1>
+    <button id="toggle" class="control" type="button" aria-pressed="false">⏸ Пауза</button>
+  </header>
+
+  <!-- Сцена: небо змінює колір (день → захід → ніч → світанок), сонце й місяць обертаються,
+       хмари та гори рухаються з різною швидкістю (паралакс), земля біжить під ногами персонажа. -->
+  <main class="scene" id="scene" aria-label="Анімована сцена">
+    <div class="sky"></div>
+    <div class="stars"></div>
+
+    <div class="orbit">
+      <div class="sun"></div>
+      <div class="moon"></div>
+    </div>
+
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+
+    <div class="layer mountains-far"></div>
+    <div class="layer mountains-near"></div>
+    <div class="layer trees"></div>
+    <div class="ground"></div>
+
+    <!-- Персонаж: зовнішній блок стрибає з сальто, внутрішній — спрайт покемона -->
+    <div class="hero">
+      <div class="hero-jump">
+        <div class="sprite" role="img" aria-label="Pikachu"></div>
+      </div>
+      <div class="shadow"></div>
+    </div>
+
+    <div class="caption">Спрайт: pokemondb.net/sprites</div>
+  </main>
+
+  <script>
+    // JS лише для UX: кнопка «Пауза / Старт». Уся анімація — у CSS.
+    const scene = document.getElementById("scene");
+    const btn = document.getElementById("toggle");
+    btn.addEventListener("click", () => {
+      const paused = scene.classList.toggle("paused");
+      btn.textContent = paused ? "▶ Старт" : "⏸ Пауза";
+      btn.setAttribute("aria-pressed", paused);
+    });
+  </script>
+</body>
+</html>

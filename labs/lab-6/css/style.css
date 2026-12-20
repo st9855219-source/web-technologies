@@ -1,0 +1,273 @@
+/* Лабораторна №6 — анімація спрайта та фону на чистому CSS.
+   Спрайт: анімований Pikachu з https://pokemondb.net/sprites (Black/White). */
+
+:root {
+  --cycle: 24s;              /* тривалість повного циклу «день → ніч → день» */
+  --ground-h: 22vh;
+  --sprite: url("https://img.pokemondb.net/sprites/black-white/anim/normal/pikachu.gif");
+  --sprite-size: 140px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Press Start 2P", monospace;
+  background: #111;
+  color: #fff;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  font-size: 11px;
+  background: #1b1b1b;
+  border-bottom: 4px solid #000;
+  z-index: 10;
+}
+.topbar a { color: #ffd43b; }
+.topbar h1 { font-size: 12px; font-weight: 400; text-align: center; }
+.control {
+  font: inherit;
+  padding: 10px 14px;
+  background: #e03131;
+  color: #fff;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+}
+.control:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+
+/* ---------- Сцена ---------- */
+.scene {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Пауза: зупиняємо ВСІ анімації в сцені */
+.scene.paused,
+.scene.paused * { animation-play-state: paused !important; }
+
+/* Небо: високий градієнт, який «прокручується» — колір неба плавно змінюється */
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: linear-gradient(
+    180deg,
+    #4dabf7 0%, #a5d8ff 12%,          /* день */
+    #ff922b 25%, #ffc078 37%,          /* захід */
+    #1c1a4a 50%, #3b2f6e 62%,          /* ніч */
+    #f783ac 75%, #ffd8a8 87%,          /* світанок */
+    #4dabf7 100%
+  );
+  background-size: 100% 800%;
+  animation: sky var(--cycle) linear infinite;
+}
+@keyframes sky {
+  0%   { background-position: 0 0%; }
+  100% { background-position: 0 100%; }
+}
+
+/* Зірки проявляються вночі */
+.stars {
+  position: absolute;
+  inset: 0 0 var(--ground-h);
+  z-index: -2;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 30% 8%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 55% 25%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 70% 12%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 85% 30%, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 45% 15%, #fff59d 50%, transparent 51%),
+    radial-gradient(2px 2px at 92% 6%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 20% 35%, #fff 50%, transparent 51%);
+  opacity: 0;
+  animation: stars var(--cycle) linear infinite;
+}
+@keyframes stars {
+  0%, 35%   { opacity: 0; }
+  45%, 60%  { opacity: 1; }
+  70%, 100% { opacity: 0; }
+}
+
+/* Сонце й місяць на одній «орбіті», що обертається навколо центру знизу */
+.orbit {
+  position: absolute;
+  left: 50%;
+  bottom: var(--ground-h);
+  width: 0;
+  height: 0;
+  z-index: -2;
+  animation: orbit var(--cycle) linear infinite;
+}
+@keyframes orbit {
+  from { transform: rotate(-60deg); }
+  to   { transform: rotate(300deg); }
+}
+.sun,
+.moon {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  left: -45px;
+}
+.sun {
+  top: -60vh;
+  background: radial-gradient(circle, #fff3bf 30%, #ffd43b 60%, #fab005);
+  box-shadow: 0 0 60px 20px rgba(255, 212, 59, .55);
+}
+.moon {
+  top: calc(60vh - 90px);
+  background: radial-gradient(circle at 35% 35%, #fff, #dee2e6 60%, #adb5bd);
+  box-shadow: 0 0 40px 8px rgba(255, 255, 255, .35);
+}
+
+/* Хмари з box-shadow, рухаються з різною швидкістю */
+.cloud {
+  position: absolute;
+  left: -260px;
+  width: 120px;
+  height: 40px;
+  border-radius: 40px;
+  background: #fff;
+  opacity: .9;
+  z-index: -1;
+  box-shadow: 40px -20px 0 10px #fff, 85px -5px 0 0 #fff;
+  animation: drift linear infinite;
+}
+.cloud-1 { top: 10%; animation-duration: 38s; }
+.cloud-2 { top: 24%; transform: scale(.7); animation-duration: 55s; animation-delay: -20s; opacity: .75; }
+.cloud-3 { top: 6%;  transform: scale(1.2); animation-duration: 46s; animation-delay: -35s; }
+@keyframes drift {
+  to { left: calc(100% + 260px); }
+}
+
+/* ---------- Паралакс: шари з SVG-фоном, що повторюється по горизонталі ---------- */
+.layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  animation: scroll-x linear infinite;
+}
+.mountains-far {
+  bottom: calc(var(--ground-h) - 2px);
+  height: 40vh;
+  background-size: 800px 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300 L0 180 L90 90 L170 170 L260 60 L360 160 L430 110 L520 190 L610 70 L700 150 L800 180 L800 300Z' fill='%237c6fb0'/%3E%3Cpath d='M260 60 L290 95 L275 92 L260 105 L245 92 L230 95Z M610 70 L640 105 L622 100 L610 112 L596 100 L580 105Z' fill='%23f1f3f5'/%3E%3C/svg%3E");
+  opacity: .85;
+  animation-duration: 60s;
+  --distance: -800px;
+}
+.mountains-near {
+  bottom: calc(var(--ground-h) - 2px);
+  height: 28vh;
+  background-size: 600px 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cpath d='M0 200 L0 120 C60 60 120 60 170 110 C220 150 260 70 330 60 C400 50 440 140 500 120 C550 105 580 90 600 120 L600 200Z' fill='%23495f8a'/%3E%3C/svg%3E");
+  animation-duration: 30s;
+  --distance: -600px;
+}
+.trees {
+  bottom: calc(var(--ground-h) - 4px);
+  height: 14vh;
+  background-size: 300px 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cg fill='%232b8a3e'%3E%3Cpath d='M30 100 L30 70 L10 70 L40 20 L70 70 L50 70 L50 100Z'/%3E%3Cpath d='M130 100 L130 60 L105 60 L140 0 L175 60 L150 60 L150 100Z'/%3E%3Cpath d='M230 100 L230 75 L215 75 L240 35 L265 75 L250 75 L250 100Z'/%3E%3C/g%3E%3C/svg%3E");
+  animation-duration: 12s;
+  --distance: -300px;
+}
+@keyframes scroll-x {
+  to { background-position: var(--distance) 100%; }
+}
+
+/* Земля: смуги трави біжать назустріч персонажу */
+.ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ground-h);
+  background:
+    repeating-linear-gradient(90deg, #51cf66 0 40px, #40c057 40px 80px) 0 0 / 80px 14px repeat-x,
+    repeating-linear-gradient(90deg, #a9805b 0 60px, #9c7350 60px 120px) 0 14px / 120px 100% repeat-x;
+  border-top: 4px solid #2b8a3e;
+  animation: ground 1.2s linear infinite;
+}
+@keyframes ground {
+  to { background-position: -80px 0, -120px 14px; }
+}
+
+/* ---------- Персонаж ---------- */
+.hero {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--ground-h) - 6px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Спрайт покемона. GIF сам програє кадри ходьби, CSS додає крок-погойдування */
+.sprite {
+  width: var(--sprite-size);
+  height: var(--sprite-size);
+  background: var(--sprite) center bottom / contain no-repeat;
+  image-rendering: pixelated;
+  animation: step .4s steps(2) infinite;
+}
+@keyframes step {
+  to { transform: translateY(-4px); }
+}
+
+/* Стрибок із сальто кожні 6 секунд, між стрибками — легке погойдування в такт крокам */
+.hero-jump { animation: jump 6s ease-in-out infinite; transform-origin: 50% 70%; }
+@keyframes jump {
+  0%, 70%  { transform: translateY(0) rotate(0); }
+  72%      { transform: translateY(6px) scale(1.1, .9); }          /* присідання */
+  80%      { transform: translateY(-120px) rotate(-180deg); }       /* політ + сальто */
+  88%      { transform: translateY(0) rotate(-360deg) scale(1.1, .9); }
+  92%, 100% { transform: translateY(0) rotate(-360deg); }
+}
+
+.shadow {
+  width: calc(var(--sprite-size) * .6);
+  height: 12px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .3);
+  animation: shadow 6s ease-in-out infinite;
+}
+@keyframes shadow {
+  0%, 70%, 92%, 100% { transform: scale(1); opacity: 1; }
+  80%                { transform: scale(.4); opacity: .4; }
+}
+
+.caption {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-size: 9px;
+  color: rgba(255, 255, 255, .85);
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Повага до налаштувань «зменшити рух» */
+@media (prefers-reduced-motion: reduce) {
+  .scene * { animation-duration: 0s !important; animation-iteration-count: 1 !important; }
+}
+
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; font-size: 9px; }
+  .topbar h1 { order: 3; width: 100%; font-size: 10px; }
+}
